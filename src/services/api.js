@@ -102,6 +102,46 @@ export const kasirApi = {
 
   getProducts: () => request('/products'),
 
+  createProduct: (payload) =>
+    request('/products', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateProduct: (identifier, payload) =>
+    request(`/products/${encodeURIComponent(identifier)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  adjustStock: (identifier, delta) =>
+    request(`/products/${encodeURIComponent(identifier)}/stock`, {
+      method: 'PATCH',
+      body: JSON.stringify({ delta }),
+    }),
+
+  getUsers: (params = {}) => {
+    const query = new URLSearchParams(params).toString()
+    return request(`/users${query ? `?${query}` : ''}`)
+  },
+
+  createUser: (payload) =>
+    request('/users', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateUser: (id, payload) =>
+    request(`/users/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteUser: (id) =>
+    request(`/users/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+
   getPendingOrders: () => request('/orders?status=pending'),
 
   createOrder: (payload) =>

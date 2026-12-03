@@ -9,6 +9,8 @@ import Queue from './pages/Queue.jsx'
 import Payment from './pages/Payment.jsx'
 import History from './pages/History.jsx'
 import NewOrder from './pages/NewOrder.jsx'
+import Stock from './pages/Stock.jsx'
+import Users from './pages/Users.jsx'
 import { mergeInto } from './mergeOrders.js'
 import {
   getKasirToken,
@@ -57,7 +59,7 @@ export default function App() {
     saveTimersRef.current.clear()
   }, [])
 
-  const currentPage = (page === 'payment' && !activeId) ? 'queue' : page
+  const currentPage = (page === 'payment' && !activeId) || (page === 'users' && cashier?.role !== 'admin') ? 'queue' : page
 
   const logout = useCallback(() => {
     if (getKasirToken()) {
@@ -365,6 +367,8 @@ export default function App() {
             onComplete={completePayment} onDone={() => finishPayment(active.id)} />
         )}
         {currentPage === 'history' && <History history={history} storeInfo={storeInfo} />}
+        {currentPage === 'stock' && <Stock products={products} setProducts={setProducts} />}
+        {currentPage === 'users' && cashier?.role === 'admin' && <Users />}
       </main>
     </>
   )
