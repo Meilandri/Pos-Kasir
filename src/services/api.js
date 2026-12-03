@@ -1,9 +1,14 @@
 /* ========================================================
    PARAMETER KONFIGURASI API KASIR TERMINAL (Dapat disesuaikan)
    ======================================================== */
+const normalizeApiBase = (raw) => {
+  const clean = String(raw || '').trim().replace(/\/+$/, '')
+  return clean.endsWith('/api') ? clean : `${clean}/api`
+}
+
 export const KASIR_API_CONFIG = {
   // URL backend Laravel. Di Vercel, set environment variable VITE_API_BASE_URL
-  baseUrl: (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api').replace(/\/+$/, ''),
+  baseUrl: normalizeApiBase(import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api'),
   // Batas waktu request (ms)
   timeoutMs: 10000,
   // Interval sinkronisasi antrean kasir otomatis saat tab aktif (ms)
